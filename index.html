@@ -17,6 +17,12 @@ header{background:linear-gradient(135deg,var(--roxo),var(--roxo2));color:#fff;pa
 header h1{font-size:1.55rem;letter-spacing:.3px}
 header h1 .nota{color:var(--dourado2)}
 header p{opacity:.88;font-size:.92rem;margin-top:4px}
+.cabecalho{display:flex;align-items:center;gap:14px}
+.logo-app{width:64px;height:64px;border-radius:16px;flex:0 0 auto;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#btnBaixarApp{font-size:1.05rem;padding:16px;margin:0 0 6px}
+.baixar-txt{text-align:center;color:var(--suave);font-size:.85rem;margin-bottom:14px}
+dialog ol{margin:8px 0 8px 20px;font-size:.92rem;line-height:1.65;color:#4a3a5c}
+dialog h4{color:var(--roxo);margin-top:14px}
 main{max-width:640px;margin:0 auto;padding:16px 14px}
 .card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(59,20,84,.06)}
 .card h2{font-size:1.05rem;color:var(--roxo);margin-bottom:12px}
@@ -73,10 +79,19 @@ dialog p{font-size:.92rem;line-height:1.55;color:#4a3a5c}
 </head>
 <body>
 <header>
-  <h1><span class="nota">🎤</span> Escala do Ministério</h1>
-  <p class="sub">Monte a escala do louvor em segundos e envie no WhatsApp da equipe.</p>
+  <div class="cabecalho">
+    <img class="logo-app" src="icon-192.png" alt="Clave de sol — ícone do app Escala do Ministério">
+    <div>
+      <h1>Escala do Ministério</h1>
+      <p class="sub">Monte a escala do louvor em segundos e envie no WhatsApp da equipe.</p>
+    </div>
+  </div>
 </header>
 <main>
+  <div class="nao-imprimir">
+    <button class="btn btn-ouro" id="btnBaixarApp">📲 Baixar o app na tela do celular</button>
+    <p class="baixar-txt">Toque para instalar: o app fica na tela inicial, com o ícone da clave de sol, e abre como aplicativo.</p>
+  </div>
   <!-- ABA ESCALAS -->
   <section class="aba ativa" id="aba-escalas">
     <div class="card">
@@ -156,12 +171,15 @@ dialog p{font-size:.92rem;line-height:1.55;color:#4a3a5c}
         4️⃣ Para o envio um por um funcionar, cadastre o <b>WhatsApp com DDD</b> de cada pessoa na aba Equipe.<br>
         5️⃣ Use <b>Duplicar</b> para repetir a escala da semana passada mudando só a data.
       </p>
-      <button class="btn btn-roxo" id="btnInstalar" style="display:none">📲 Instalar o app no celular</button>
+      <button class="btn btn-ouro" id="btnInstalar">📲 Baixar o app na tela do celular</button>
+      <button class="btn btn-claro" id="btnExportarBackup">💾 Exportar backup (guardar cópia dos cadastros)</button>
+      <button class="btn btn-claro" id="btnImportarBackup">📂 Importar backup</button>
+      <input type="file" id="arquivoBackup" accept="application/json,.json" style="display:none">
       <button class="btn btn-claro" id="btnTermos">📄 Termos de uso e créditos</button>
     </div>
     <div class="card">
       <h2>⚠️ Bom saber</h2>
-      <p style="line-height:1.7">Sua equipe e suas escalas ficam salvas <b>só neste aparelho</b>. Se limpar os dados do navegador ou trocar de celular sem anotar, elas se apagam.<br><br>Sobre enviar para vários: o WhatsApp <b>não permite</b> que um site ou app envie a mesma mensagem automaticamente para vários contatos individuais de uma vez — cada link abre uma conversa por vez. Por isso o app monta a <b>fila de envio</b> (um por um, com a mensagem pronta) e também oferece o caminho do <b>grupo ou lista de transmissão</b>, que é o jeito de mandar para todos de uma vez dentro do próprio WhatsApp. Em todos os casos, é você quem aperta enviar.</p>
+      <p style="line-height:1.7">Tudo que você cadastrar fica salvo <b>permanentemente neste aparelho</b> — equipe, escalas e até o que você estava digitando. <b>Nada sai sozinho:</b> só é apagado se você mesma excluir. O app guarda duas cópias no aparelho (e pede ao navegador para não limpar esses dados), então fechar e reabrir não perde nada.<br><br>A única forma de perder os cadastros é <b>desinstalar o app, limpar os dados do navegador manualmente ou trocar de celular</b>. Para se proteger, use <b>Exportar backup</b> aqui em cima e guarde o arquivo; no celular novo, é só <b>Importar backup</b>.<br><br>Sobre enviar para vários: o WhatsApp <b>não permite</b> que um site ou app envie a mesma mensagem automaticamente para vários contatos individuais de uma vez — cada link abre uma conversa por vez. Por isso o app monta a <b>fila de envio</b> (um por um, com a mensagem pronta) e também oferece o caminho do <b>grupo ou lista de transmissão</b>, que é o jeito de mandar para todos de uma vez dentro do próprio WhatsApp. Em todos os casos, é você quem aperta enviar.</p>
     </div>
   </section>
   <footer>Escala do Ministério • criado por @carlamitertech</footer>
@@ -179,6 +197,25 @@ dialog p{font-size:.92rem;line-height:1.55;color:#4a3a5c}
   <button class="btn btn-roxo" onclick="document.getElementById('dlgTermos').close()">Entendi</button>
 </dialog>
 
+<dialog id="dlgInstalar">
+  <h3>📲 Baixar o app na tela do celular</h3>
+  <p>É rapidinho e não ocupa quase nada. Siga conforme o seu celular:</p>
+  <h4>🤖 Android (Chrome)</h4>
+  <ol>
+    <li>Toque nos <b>três pontinhos ⋮</b> no canto do navegador.</li>
+    <li>Toque em <b>“Instalar app”</b> ou <b>“Adicionar à tela inicial”</b>.</li>
+    <li>Confirme em <b>Instalar/Adicionar</b>. O ícone da clave de sol aparece na tela do celular. 🎼</li>
+  </ol>
+  <h4>🍎 iPhone (Safari)</h4>
+  <ol>
+    <li>Toque no botão <b>Compartilhar</b> (quadrado com seta para cima).</li>
+    <li>Deslize e toque em <b>“Adicionar à Tela de Início”</b>.</li>
+    <li>Toque em <b>Adicionar</b>. O ícone da clave de sol aparece na tela do celular. 🎼</li>
+  </ol>
+  <p>Depois de instalado, o app abre como aplicativo e seus cadastros ficam salvos nele.</p>
+  <button class="btn btn-roxo" onclick="document.getElementById('dlgInstalar').close()">Entendi</button>
+</dialog>
+
 <script>
 "use strict";
 const FUNCOES=["Vocal","Teclado","Violão","Guitarra","Baixo","Bateria","Som/Mídia","Outra"];
@@ -188,7 +225,64 @@ let equipe=[],escalas=[];
 try{equipe=JSON.parse(localStorage.getItem("escala_equipe")||"[]")}catch(e){equipe=[]}
 try{escalas=JSON.parse(localStorage.getItem("escala_escalas")||"[]")}catch(e){escalas=[]}
 $("igreja").value=localStorage.getItem("escala_igreja")||"";
-const salvar=()=>{localStorage.setItem("escala_equipe",JSON.stringify(equipe));localStorage.setItem("escala_escalas",JSON.stringify(escalas));localStorage.setItem("escala_igreja",$("igreja").value.trim())};
+// ===== Cadastros permanentes: localStorage + cópia espelhada em IndexedDB =====
+// Nada é apagado automaticamente: só sai o que a pessoa excluir (com confirmação).
+let pronto=false;
+function lerJSON(chave,padrao){try{const v=JSON.parse(localStorage.getItem(chave)||"null");return v??padrao}catch(e){return padrao}}
+let rascunhoEscala=lerJSON("escala_rascunho",null);
+let rascunhoPessoa=lerJSON("escala_rascunho_pessoa",null);
+let atualizadoEm=Number(localStorage.getItem("escala_atualizado_em")||0);
+function abrirIDB(){
+  return new Promise(res=>{
+    if(!("indexedDB" in window))return res(null);
+    try{
+      const req=indexedDB.open("escala-do-ministerio",1);
+      req.onupgradeneeded=()=>{req.result.createObjectStore("dados")};
+      req.onsuccess=()=>res(req.result);
+      req.onerror=()=>res(null);
+    }catch(e){res(null)}
+  });
+}
+async function idbGravar(pacote){
+  const db=await abrirIDB();if(!db)return;
+  try{db.transaction("dados","readwrite").objectStore("dados").put(pacote,"tudo")}catch(e){}
+}
+async function idbLer(){
+  const db=await abrirIDB();if(!db)return null;
+  return new Promise(res=>{
+    try{
+      const req=db.transaction("dados","readonly").objectStore("dados").get("tudo");
+      req.onsuccess=()=>res(req.result||null);
+      req.onerror=()=>res(null);
+    }catch(e){res(null)}
+  });
+}
+function pacoteAtual(){
+  return {equipe,escalas,igreja:$("igreja").value.trim(),rascunhoEscala,rascunhoPessoa,atualizadoEm};
+}
+function gravarTudo(){
+  atualizadoEm=Date.now();
+  try{
+    localStorage.setItem("escala_equipe",JSON.stringify(equipe));
+    localStorage.setItem("escala_escalas",JSON.stringify(escalas));
+    localStorage.setItem("escala_igreja",$("igreja").value.trim());
+    localStorage.setItem("escala_rascunho",JSON.stringify(rascunhoEscala));
+    localStorage.setItem("escala_rascunho_pessoa",JSON.stringify(rascunhoPessoa));
+    localStorage.setItem("escala_atualizado_em",String(atualizadoEm));
+  }catch(e){}
+  idbGravar(pacoteAtual()); // cópia de segurança no aparelho
+}
+const salvar=gravarTudo;
+function salvarRascunhos(){
+  if(!pronto)return;
+  rascunhoEscala=lerEscalaForm();
+  rascunhoPessoa={id:$("pessoaId").value,nome:$("pessoaNome").value,funcao:$("pessoaFuncao").value,fone:$("pessoaFone").value};
+  gravarTudo();
+}
+function limparRascunhoEscala(){rascunhoEscala=null;gravarTudo()}
+function limparRascunhoPessoa(){rascunhoPessoa=null;gravarTudo()}
+// pede ao navegador para manter os dados (não limpar sozinho)
+if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{})}
 let toastTimer;
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("mostrar");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("mostrar"),2600)}
 
@@ -210,7 +304,7 @@ function montarFuncoes(valores){
       <input list="lista-${f.replace(/\W/g,"")}" data-funcao="${esc(f)}" placeholder="Escolher ou digitar nome" value="${esc(v)}">
       <datalist id="lista-${f.replace(/\W/g,"")}">${opcoes}${outras}</datalist></div>`;
   }).join("");
-  document.querySelectorAll("#funcoes input").forEach(i=>i.addEventListener("input",atualizarPrevia));
+  document.querySelectorAll("#funcoes input").forEach(i=>i.addEventListener("input",()=>{atualizarPrevia();salvarRascunhos()}));
 }
 $("pessoaFuncao").innerHTML=FUNCOES.map(f=>`<option>${f}</option>`).join("");
 
@@ -247,7 +341,8 @@ function atualizarPrevia(){
   const e=lerEscalaForm();
   $("previa").textContent=(e.data||Object.keys(e.membros).length)?montarTexto(e):"Preencha a escala acima para ver a mensagem pronta.";
 }
-["igreja","data","evento","horaEnsaio","horaCulto","obs"].forEach(id=>$(id).addEventListener("input",atualizarPrevia));
+["igreja","data","evento","horaEnsaio","horaCulto","obs"].forEach(id=>$(id).addEventListener("input",()=>{atualizarPrevia();salvarRascunhos()}));
+["pessoaNome","pessoaFuncao","pessoaFone"].forEach(id=>$(id).addEventListener("input",salvarRascunhos));
 
 // equipe CRUD
 function renderEquipe(){
@@ -266,7 +361,7 @@ function renderEquipe(){
     const p=equipe.find(x=>x.id===b.dataset.editar);if(!p)return;
     $("pessoaId").value=p.id;$("pessoaNome").value=p.nome;$("pessoaFuncao").value=p.funcao;$("pessoaFone").value=p.fone||"";
     $("btnSalvarPessoa").textContent="💾 Salvar alterações";$("btnCancelarEdicao").style.display="block";
-    window.scrollTo({top:0,behavior:"smooth"});
+    window.scrollTo({top:0,behavior:"smooth"});salvarRascunhos();
   }));
   document.querySelectorAll("[data-excluir-pessoa]").forEach(b=>b.addEventListener("click",()=>{
     const p=equipe.find(x=>x.id===b.dataset.excluirPessoa);
@@ -282,11 +377,11 @@ $("btnSalvarPessoa").addEventListener("click",()=>{
   else{equipe.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),...dados});toast("Pessoa cadastrada! ✅")}
   $("pessoaId").value="";$("pessoaNome").value="";$("pessoaFone").value="";
   $("btnSalvarPessoa").textContent="💾 Salvar pessoa";$("btnCancelarEdicao").style.display="none";
-  salvar();renderEquipe();montarFuncoes(lerEscalaForm().membros);
+  salvar();renderEquipe();montarFuncoes(lerEscalaForm().membros);limparRascunhoPessoa();
 });
 $("btnCancelarEdicao").addEventListener("click",()=>{
   $("pessoaId").value="";$("pessoaNome").value="";$("pessoaFone").value="";
-  $("btnSalvarPessoa").textContent="💾 Salvar pessoa";$("btnCancelarEdicao").style.display="none";
+  $("btnSalvarPessoa").textContent="💾 Salvar pessoa";$("btnCancelarEdicao").style.display="none";limparRascunhoPessoa();
 });
 $("buscaPessoa").addEventListener("input",renderEquipe);
 
@@ -332,10 +427,10 @@ $("btnSalvarEscala").addEventListener("click",()=>{
   if(!e.data){toast("Escolha a data da escala.");$("data").focus();return}
   if(!Object.keys(e.membros).length){toast("Escolha pelo menos uma pessoa na escala.");return}
   e.id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-  escalas.push(e);salvar();renderEscalas();toast("Escala salva! ✅ Envie no WhatsApp abaixo.");
+  escalas.push(e);salvar();renderEscalas();limparRascunhoEscala();toast("Escala salva! ✅ Envie no WhatsApp abaixo.");
 });
 $("btnLimpar").addEventListener("click",()=>{
-  $("data").value="";$("obs").value="";montarFuncoes({});atualizarPrevia();toast("Formulário limpo.");
+  $("data").value="";$("obs").value="";montarFuncoes({});atualizarPrevia();limparRascunhoEscala();toast("Formulário limpo.");
 });
 
 // compartilhar / enviar para vários WhatsApps
@@ -493,16 +588,109 @@ $("btnCopiar").addEventListener("click",async()=>{
 $("btnImprimir").addEventListener("click",()=>window.print());
 $("btnTermos").addEventListener("click",()=>$("dlgTermos").showModal());
 
-// instalar PWA
+// ===== Baixar/instalar o app na tela do celular =====
 let promptInstalar=null;
-window.addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();promptInstalar=ev;$("btnInstalar").style.display="block"});
-$("btnInstalar").addEventListener("click",async()=>{
-  if(!promptInstalar)return;promptInstalar.prompt();await promptInstalar.userChoice;
-  promptInstalar=null;$("btnInstalar").style.display="none";
+function appInstalado(){
+  return (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+}
+function atualizarBotoesInstalar(){
+  if(appInstalado()){
+    [$("btnBaixarApp"),$("btnInstalar")].forEach(b=>{if(b)b.textContent="✅ App já instalado neste celular"});
+  }
+}
+window.addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();promptInstalar=ev;atualizarBotoesInstalar()});
+window.addEventListener("appinstalled",()=>{promptInstalar=null;atualizarBotoesInstalar();toast("App instalado! 🎼 Procure a clave de sol na tela do celular.")});
+async function clicarInstalar(){
+  if(appInstalado()){toast("O app já está instalado neste celular ✅");return}
+  if(promptInstalar){
+    promptInstalar.prompt();
+    const escolha=await promptInstalar.userChoice.catch(()=>null);
+    if(escolha&&escolha.outcome==="accepted")toast("Instalando o app... 🎼");
+    promptInstalar=null;
+    return;
+  }
+  // iPhone/Safari ou navegador sem prompt: mostra o passo a passo
+  const dlg=$("dlgInstalar");
+  if(dlg&&dlg.showModal)dlg.showModal();else toast("Use o menu do navegador: Adicionar à tela inicial.");
+}
+$("btnBaixarApp").addEventListener("click",clicarInstalar);
+$("btnInstalar").addEventListener("click",clicarInstalar);
+atualizarBotoesInstalar();
+
+// ===== Backup: exportar / importar cadastros =====
+function montarBackup(){
+  return {app:"Escala do Ministério",versao:1,exportadoEm:new Date().toISOString(),
+    igreja:$("igreja").value.trim(),equipe,escalas};
+}
+$("btnExportarBackup").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(montarBackup(),null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="escala-do-ministerio-backup.json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast("Backup baixado! Guarde esse arquivo. 💾");
+});
+$("btnImportarBackup").addEventListener("click",()=>$("arquivoBackup").click());
+$("arquivoBackup").addEventListener("change",ev=>{
+  const arq=ev.target.files&&ev.target.files[0];
+  ev.target.value="";
+  if(!arq)return;
+  const leitor=new FileReader();
+  leitor.onload=()=>{
+    try{
+      const dados=JSON.parse(String(leitor.result||""));
+      if(!dados||!Array.isArray(dados.equipe)||!Array.isArray(dados.escalas))throw new Error("formato");
+      if(!confirm(`Importar backup com ${dados.equipe.length} pessoa(s) e ${dados.escalas.length} escala(s)? Isso substitui os cadastros atuais deste aparelho.`))return;
+      equipe=dados.equipe;escalas=dados.escalas;
+      if(typeof dados.igreja==="string")$("igreja").value=dados.igreja;
+      gravarTudo();renderEquipe();renderEscalas();montarFuncoes(lerEscalaForm().membros);atualizarPrevia();
+      toast("Backup importado! ✅ Cadastros restaurados.");
+    }catch(e){toast("Arquivo de backup inválido. Confira e tente de novo.");}
+  };
+  leitor.readAsText(arq);
 });
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 
-montarFuncoes({});renderEquipe();renderEscalas();atualizarPrevia();
+function restaurarRascunhos(){
+  if(rascunhoEscala){
+    const r=rascunhoEscala;
+    if(r.igreja)$("igreja").value=r.igreja;
+    $("data").value=r.data||"";$("evento").value=r.evento||"Culto de domingo";
+    $("horaEnsaio").value=r.horaEnsaio||"17:00";$("horaCulto").value=r.horaCulto||"18:00";
+    $("obs").value=r.obs||"";
+    montarFuncoes(r.membros||{});
+  }else montarFuncoes({});
+  if(rascunhoPessoa&&(rascunhoPessoa.nome||rascunhoPessoa.fone)){
+    $("pessoaId").value=rascunhoPessoa.id||"";
+    $("pessoaNome").value=rascunhoPessoa.nome||"";
+    if(rascunhoPessoa.funcao)$("pessoaFuncao").value=rascunhoPessoa.funcao;
+    $("pessoaFone").value=rascunhoPessoa.fone||"";
+    if(rascunhoPessoa.id){$("btnSalvarPessoa").textContent="💾 Salvar alterações";$("btnCancelarEdicao").style.display="block"}
+  }
+  atualizarPrevia();
+}
+restaurarRascunhos();renderEquipe();renderEscalas();
+pronto=true;
+// Se o navegador apagou o localStorage, restaura da cópia do IndexedDB.
+idbLer().then(pacote=>{
+  if(!pacote)return;
+  const temLocal=equipe.length||escalas.length;
+  const idbMaisNovo=(pacote.atualizadoEm||0)>atualizadoEm&&(pacote.equipe?.length||pacote.escalas?.length);
+  if(!temLocal&&(pacote.equipe?.length||pacote.escalas?.length)||idbMaisNovo){
+    equipe=Array.isArray(pacote.equipe)?pacote.equipe:equipe;
+    escalas=Array.isArray(pacote.escalas)?pacote.escalas:escalas;
+    if(pacote.igreja)$("igreja").value=pacote.igreja;
+    rascunhoEscala=pacote.rascunhoEscala||rascunhoEscala;
+    rascunhoPessoa=pacote.rascunhoPessoa||rascunhoPessoa;
+    pronto=false;restaurarRascunhos();renderEquipe();renderEscalas();pronto=true;
+    gravarTudo();
+    toast("Cadastros restaurados da cópia de segurança ✅");
+  }else{
+    gravarTudo(); // garante a cópia espelhada atualizada
+  }
+});
 </script>
 </body>
 </html>
+
