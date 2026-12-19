@@ -7,8 +7,8 @@
 <meta name="description" content="Monte a escala do ministério de louvor em segundos e envie no WhatsApp da equipe.">
 <meta name="theme-color" content="#3b1454">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
 <style>
 :root{--roxo:#3b1454;--roxo2:#5b2a86;--dourado:#d4a017;--dourado2:#f2c94c;--fundo:#faf6ff;--card:#fff;--texto:#2b183d;--suave:#7a6a8c;--linha:#e8dcf5;--verde:#1faa55;--vermelho:#c0392b}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -18,7 +18,7 @@ header h1{font-size:1.55rem;letter-spacing:.3px}
 header h1 .nota{color:var(--dourado2)}
 header p{opacity:.88;font-size:.92rem;margin-top:4px}
 .cabecalho{display:flex;align-items:center;gap:14px}
-.logo-app{width:64px;height:64px;border-radius:16px;flex:0 0 auto;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.logo-app{width:64px;height:64px;border-radius:16px;flex:0 0 auto;object-fit:cover;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 #btnBaixarApp{font-size:1.05rem;padding:16px;margin:0 0 6px}
 .baixar-txt{text-align:center;color:var(--suave);font-size:.85rem;margin-bottom:14px}
 dialog ol{margin:8px 0 8px 20px;font-size:.92rem;line-height:1.65;color:#4a3a5c}
@@ -225,8 +225,6 @@ let equipe=[],escalas=[];
 try{equipe=JSON.parse(localStorage.getItem("escala_equipe")||"[]")}catch(e){equipe=[]}
 try{escalas=JSON.parse(localStorage.getItem("escala_escalas")||"[]")}catch(e){escalas=[]}
 $("igreja").value=localStorage.getItem("escala_igreja")||"";
-// ===== Cadastros permanentes: localStorage + cópia espelhada em IndexedDB =====
-// Nada é apagado automaticamente: só sai o que a pessoa excluir (com confirmação).
 let pronto=false;
 function lerJSON(chave,padrao){try{const v=JSON.parse(localStorage.getItem(chave)||"null");return v??padrao}catch(e){return padrao}}
 let rascunhoEscala=lerJSON("escala_rascunho",null);
@@ -270,7 +268,7 @@ function gravarTudo(){
     localStorage.setItem("escala_rascunho_pessoa",JSON.stringify(rascunhoPessoa));
     localStorage.setItem("escala_atualizado_em",String(atualizadoEm));
   }catch(e){}
-  idbGravar(pacoteAtual()); // cópia de segurança no aparelho
+  idbGravar(pacoteAtual());
 }
 const salvar=gravarTudo;
 function salvarRascunhos(){
@@ -281,12 +279,10 @@ function salvarRascunhos(){
 }
 function limparRascunhoEscala(){rascunhoEscala=null;gravarTudo()}
 function limparRascunhoPessoa(){rascunhoPessoa=null;gravarTudo()}
-// pede ao navegador para manter os dados (não limpar sozinho)
 if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(()=>{})}
 let toastTimer;
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("mostrar");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("mostrar"),2600)}
 
-// abas
 function irParaAba(id){
   document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("ativo",x.dataset.aba===id));
   document.querySelectorAll(".aba").forEach(a=>a.classList.toggle("ativa",a.id===id));
@@ -294,7 +290,6 @@ function irParaAba(id){
 }
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>irParaAba(b.dataset.aba)));
 
-// funções no formulário de escala: select da equipe + nome livre
 function montarFuncoes(valores){
   $("funcoes").innerHTML=FUNCOES.map(f=>{
     const opcoes=equipe.filter(p=>p.funcao===f).map(p=>`<option value="${esc(p.nome)}">${esc(p.nome)}</option>`).join("");
@@ -344,7 +339,6 @@ function atualizarPrevia(){
 ["igreja","data","evento","horaEnsaio","horaCulto","obs"].forEach(id=>$(id).addEventListener("input",()=>{atualizarPrevia();salvarRascunhos()}));
 ["pessoaNome","pessoaFuncao","pessoaFone"].forEach(id=>$(id).addEventListener("input",salvarRascunhos));
 
-// equipe CRUD
 function renderEquipe(){
   const q=$("buscaPessoa").value.trim().toLowerCase();
   const lista=equipe.filter(p=>!q||p.nome.toLowerCase().includes(q)||p.funcao.toLowerCase().includes(q))
@@ -385,7 +379,6 @@ $("btnCancelarEdicao").addEventListener("click",()=>{
 });
 $("buscaPessoa").addEventListener("input",renderEquipe);
 
-// escalas CRUD
 function renderEscalas(){
   const q=$("buscaEscala").value.trim().toLowerCase();
   const lista=[...escalas].sort((a,b)=>(a.data||"").localeCompare(b.data||""))
@@ -433,7 +426,6 @@ $("btnLimpar").addEventListener("click",()=>{
   $("data").value="";$("obs").value="";montarFuncoes({});atualizarPrevia();limparRascunhoEscala();toast("Formulário limpo.");
 });
 
-// compartilhar / enviar para vários WhatsApps
 function abrirWhats(texto){window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank")}
 function normalizarFone(fone){
   let d=String(fone||"").replace(/\D/g,"");
@@ -461,7 +453,7 @@ function coletarEscalados(e){
       fone:pessoa?normalizarFone(pessoa.fone):""};
   });
 }
-let envio=null; // {escala, etapa:"selecao"|"fila", itens:[], atual:0}
+let envio=null;
 function escalaValida(e){return !!(e&&(e.data||Object.keys(e.membros||{}).length))}
 function abrirPainelEnvio(e){
   if(!escalaValida(e)){toast("Preencha a escala primeiro.");return}
@@ -573,7 +565,7 @@ $("btnCompartilhar").addEventListener("click",async()=>{
   if(!escalaValida(e)){toast("Preencha a escala primeiro.");return}
   const texto=montarTexto(e);
   if(navigator.share){
-    try{await navigator.share({title:"Escala do Ministério",text:texto})}catch(err){/* cancelado */}
+    try{await navigator.share({title:"Escala do Ministério",text:texto})}catch(err){}
   }else{
     try{await navigator.clipboard.writeText(texto);toast("Texto copiado! Cole onde quiser. 📋")}
     catch(err){toast("Compartilhamento não disponível neste aparelho. Use Copiar texto.")}
@@ -588,7 +580,6 @@ $("btnCopiar").addEventListener("click",async()=>{
 $("btnImprimir").addEventListener("click",()=>window.print());
 $("btnTermos").addEventListener("click",()=>$("dlgTermos").showModal());
 
-// ===== Baixar/instalar o app na tela do celular =====
 let promptInstalar=null;
 function appInstalado(){
   return (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
@@ -609,7 +600,6 @@ async function clicarInstalar(){
     promptInstalar=null;
     return;
   }
-  // iPhone/Safari ou navegador sem prompt: mostra o passo a passo
   const dlg=$("dlgInstalar");
   if(dlg&&dlg.showModal)dlg.showModal();else toast("Use o menu do navegador: Adicionar à tela inicial.");
 }
@@ -617,7 +607,6 @@ $("btnBaixarApp").addEventListener("click",clicarInstalar);
 $("btnInstalar").addEventListener("click",clicarInstalar);
 atualizarBotoesInstalar();
 
-// ===== Backup: exportar / importar cadastros =====
 function montarBackup(){
   return {app:"Escala do Ministério",versao:1,exportadoEm:new Date().toISOString(),
     igreja:$("igreja").value.trim(),equipe,escalas};
@@ -672,7 +661,6 @@ function restaurarRascunhos(){
 }
 restaurarRascunhos();renderEquipe();renderEscalas();
 pronto=true;
-// Se o navegador apagou o localStorage, restaura da cópia do IndexedDB.
 idbLer().then(pacote=>{
   if(!pacote)return;
   const temLocal=equipe.length||escalas.length;
@@ -687,7 +675,7 @@ idbLer().then(pacote=>{
     gravarTudo();
     toast("Cadastros restaurados da cópia de segurança ✅");
   }else{
-    gravarTudo(); // garante a cópia espelhada atualizada
+    gravarTudo();
   }
 });
 </script>
