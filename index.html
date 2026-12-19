@@ -580,28 +580,50 @@ $("btnCopiar").addEventListener("click",async()=>{
 $("btnImprimir").addEventListener("click",()=>window.print());
 $("btnTermos").addEventListener("click",()=>$("dlgTermos").showModal());
 
+// ===== Instalação direta no clique =====
 let promptInstalar=null;
 function appInstalado(){
   return (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
 }
 function atualizarBotoesInstalar(){
-  if(appInstalado()){
-    [$("btnBaixarApp"),$("btnInstalar")].forEach(b=>{if(b)b.textContent="✅ App já instalado neste celular"});
-  }
+  const instalado=appInstalado();
+  [$("btnBaixarApp"),$("btnInstalar")].forEach(b=>{
+    if(!b)return;
+    b.textContent=instalado?"✅ App já instalado neste celular":"📲 Baixar o app na tela do celular";
+  });
 }
-window.addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();promptInstalar=ev;atualizarBotoesInstalar()});
-window.addEventListener("appinstalled",()=>{promptInstalar=null;atualizarBotoesInstalar();toast("App instalado! 🎼 Procure a clave de sol na tela do celular.")});
+window.addEventListener("beforeinstallprompt",ev=>{
+  ev.preventDefault();
+  promptInstalar=ev;
+  atualizarBotoesInstalar();
+});
+window.addEventListener("appinstalled",()=>{
+  promptInstalar=null;
+  atualizarBotoesInstalar();
+  toast("App instalado! 🎼 Procure a clave de sol na tela do celular.");
+});
 async function clicarInstalar(){
-  if(appInstalado()){toast("O app já está instalado neste celular ✅");return}
+  if(appInstalado()){
+    toast("O app já está instalado neste celular ✅");
+    return;
+  }
   if(promptInstalar){
-    promptInstalar.prompt();
-    const escolha=await promptInstalar.userChoice.catch(()=>null);
-    if(escolha&&escolha.outcome==="accepted")toast("Instalando o app... 🎼");
-    promptInstalar=null;
+    const ev=promptInstalar;
+    try{
+      await ev.prompt();
+      const escolha=await ev.userChoice.catch(()=>null);
+      if(escolha&&escolha.outcome==="accepted"){
+        promptInstalar=null;
+        toast("Instalando o app... 🎼");
+      }
+    }catch(e){
+      promptInstalar=null;
+      $("dlgInstalar").showModal();
+    }
     return;
   }
   const dlg=$("dlgInstalar");
-  if(dlg&&dlg.showModal)dlg.showModal();else toast("Use o menu do navegador: Adicionar à tela inicial.");
+  if(dlg&&dlg.showModal)dlg.showModal();
 }
 $("btnBaixarApp").addEventListener("click",clicarInstalar);
 $("btnInstalar").addEventListener("click",clicarInstalar);
