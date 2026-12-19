@@ -18,9 +18,10 @@ header h1{font-size:1.55rem;letter-spacing:.3px}
 header h1 .nota{color:var(--dourado2)}
 header p{opacity:.88;font-size:.92rem;margin-top:4px}
 .cabecalho{display:flex;align-items:center;gap:14px}
+.cabecalho-texto{flex:1;min-width:0}
 .logo-app{width:64px;height:64px;border-radius:16px;flex:0 0 auto;object-fit:cover;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-#btnBaixarApp{font-size:1.05rem;padding:16px;margin:0 0 6px}
-.baixar-txt{text-align:center;color:var(--suave);font-size:.85rem;margin-bottom:14px}
+.btn-atalho{width:36px;height:36px;border-radius:10px;border:1px solid rgba(242,201,76,.55);background:rgba(255,255,255,.12);color:var(--dourado2);font-size:1rem;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.btn-atalho:active{transform:scale(.94)}
 dialog ol{margin:8px 0 8px 20px;font-size:.92rem;line-height:1.65;color:#4a3a5c}
 dialog h4{color:var(--roxo);margin-top:14px}
 main{max-width:640px;margin:0 auto;padding:16px 14px}
@@ -74,24 +75,21 @@ dialog p{font-size:.92rem;line-height:1.55;color:#4a3a5c}
 .barra{height:10px;background:#eee3fa;border-radius:20px;overflow:hidden;margin:10px 0 4px}
 .barra div{height:100%;background:var(--verde);border-radius:20px;transition:width .3s}
 .progresso-txt{font-weight:800;color:var(--roxo);font-size:.92rem}
-@media print{nav,header .sub,#toast,.nao-imprimir{display:none!important}body{padding:0;background:#fff}.card{box-shadow:none;border:none}}
+@media print{nav,header .sub,.btn-atalho,#toast,.nao-imprimir{display:none!important}body{padding:0;background:#fff}.card{box-shadow:none;border:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="cabecalho">
     <img class="logo-app" src="icon-192.png" alt="Clave de sol — ícone do app Escala do Ministério">
-    <div>
+    <div class="cabecalho-texto">
       <h1>Escala do Ministério</h1>
       <p class="sub">Monte a escala do louvor em segundos e envie no WhatsApp da equipe.</p>
     </div>
+    <button class="btn-atalho" id="btnAtalhoApp" type="button" title="Adicionar atalho na tela inicial" aria-label="Adicionar atalho na tela inicial">📲</button>
   </div>
 </header>
 <main>
-  <div class="nao-imprimir">
-    <button class="btn btn-ouro" id="btnBaixarApp">📲 Baixar o app na tela do celular</button>
-    <p class="baixar-txt">Toque para instalar: o app fica na tela inicial, com o ícone da clave de sol, e abre como aplicativo.</p>
-  </div>
   <!-- ABA ESCALAS -->
   <section class="aba ativa" id="aba-escalas">
     <div class="card">
@@ -171,7 +169,7 @@ dialog p{font-size:.92rem;line-height:1.55;color:#4a3a5c}
         4️⃣ Para o envio um por um funcionar, cadastre o <b>WhatsApp com DDD</b> de cada pessoa na aba Equipe.<br>
         5️⃣ Use <b>Duplicar</b> para repetir a escala da semana passada mudando só a data.
       </p>
-      <button class="btn btn-ouro" id="btnInstalar">📲 Baixar o app na tela do celular</button>
+      <button class="btn btn-ouro" id="btnInstalar">📲 Criar atalho na tela inicial</button>
       <button class="btn btn-claro" id="btnExportarBackup">💾 Exportar backup (guardar cópia dos cadastros)</button>
       <button class="btn btn-claro" id="btnImportarBackup">📂 Importar backup</button>
       <input type="file" id="arquivoBackup" accept="application/json,.json" style="display:none">
@@ -198,21 +196,20 @@ dialog p{font-size:.92rem;line-height:1.55;color:#4a3a5c}
 </dialog>
 
 <dialog id="dlgInstalar">
-  <h3>📲 Baixar o app na tela do celular</h3>
-  <p>É rapidinho e não ocupa quase nada. Siga conforme o seu celular:</p>
+  <h3>📲 Atalho na tela inicial</h3>
+  <p>Siga conforme o seu celular:</p>
   <h4>🤖 Android (Chrome)</h4>
   <ol>
     <li>Toque nos <b>três pontinhos ⋮</b> no canto do navegador.</li>
-    <li>Toque em <b>“Instalar app”</b> ou <b>“Adicionar à tela inicial”</b>.</li>
-    <li>Confirme em <b>Instalar/Adicionar</b>. O ícone da clave de sol aparece na tela do celular. 🎼</li>
+    <li>Toque em <b>“Adicionar à tela inicial”</b>.</li>
+    <li>Confirme em <b>Adicionar</b>. 🎼</li>
   </ol>
   <h4>🍎 iPhone (Safari)</h4>
   <ol>
     <li>Toque no botão <b>Compartilhar</b> (quadrado com seta para cima).</li>
-    <li>Deslize e toque em <b>“Adicionar à Tela de Início”</b>.</li>
-    <li>Toque em <b>Adicionar</b>. O ícone da clave de sol aparece na tela do celular. 🎼</li>
+    <li>Toque em <b>“Adicionar à Tela de Início”</b>.</li>
+    <li>Toque em <b>Adicionar</b>. 🎼</li>
   </ol>
-  <p>Depois de instalado, o app abre como aplicativo e seus cadastros ficam salvos nele.</p>
   <button class="btn btn-roxo" onclick="document.getElementById('dlgInstalar').close()">Entendi</button>
 </dialog>
 
@@ -580,17 +577,20 @@ $("btnCopiar").addEventListener("click",async()=>{
 $("btnImprimir").addEventListener("click",()=>window.print());
 $("btnTermos").addEventListener("click",()=>$("dlgTermos").showModal());
 
-// ===== Instalação direta no clique =====
+// ===== Atalho direto na tela inicial =====
 let promptInstalar=null;
 function appInstalado(){
   return (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
 }
 function atualizarBotoesInstalar(){
   const instalado=appInstalado();
-  [$("btnBaixarApp"),$("btnInstalar")].forEach(b=>{
-    if(!b)return;
-    b.textContent=instalado?"✅ App já instalado neste celular":"📲 Baixar o app na tela do celular";
-  });
+  if($("btnAtalhoApp")){
+    $("btnAtalhoApp").textContent=instalado?"✅":"📲";
+    $("btnAtalhoApp").title=instalado?"Atalho já instalado":"Adicionar atalho na tela inicial";
+  }
+  if($("btnInstalar")){
+    $("btnInstalar").textContent=instalado?"✅ Atalho já criado neste celular":"📲 Criar atalho na tela inicial";
+  }
 }
 window.addEventListener("beforeinstallprompt",ev=>{
   ev.preventDefault();
@@ -600,11 +600,11 @@ window.addEventListener("beforeinstallprompt",ev=>{
 window.addEventListener("appinstalled",()=>{
   promptInstalar=null;
   atualizarBotoesInstalar();
-  toast("App instalado! 🎼 Procure a clave de sol na tela do celular.");
+  toast("Atalho criado na tela inicial! 🎼");
 });
 async function clicarInstalar(){
   if(appInstalado()){
-    toast("O app já está instalado neste celular ✅");
+    toast("O atalho já está na tela inicial ✅");
     return;
   }
   if(promptInstalar){
@@ -614,7 +614,7 @@ async function clicarInstalar(){
       const escolha=await ev.userChoice.catch(()=>null);
       if(escolha&&escolha.outcome==="accepted"){
         promptInstalar=null;
-        toast("Instalando o app... 🎼");
+        toast("Criando atalho... 🎼");
       }
     }catch(e){
       promptInstalar=null;
@@ -625,7 +625,7 @@ async function clicarInstalar(){
   const dlg=$("dlgInstalar");
   if(dlg&&dlg.showModal)dlg.showModal();
 }
-$("btnBaixarApp").addEventListener("click",clicarInstalar);
+$("btnAtalhoApp").addEventListener("click",clicarInstalar);
 $("btnInstalar").addEventListener("click",clicarInstalar);
 atualizarBotoesInstalar();
 
