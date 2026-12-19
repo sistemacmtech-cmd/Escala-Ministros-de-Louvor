@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escala do Ministério</title>
+<meta name="description" content="Monte a escala do ministério de louvor em segundos e envie no WhatsApp da equipe.">
+<meta name="theme-color" content="#3b1454">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--roxo:#3b1454;--roxo2:#5b2a86;--dourado:#d4a017;--dourado2:#f2c94c;--fundo:#faf6ff;--card:#fff;--texto:#2b183d;--suave:#7a6a8c;--linha:#e8dcf5;--verde:#1faa55;--vermelho:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);padding-bottom:86px}
+header{background:linear-gradient(135deg,var(--roxo),var(--roxo2));color:#fff;padding:22px 18px 18px;border-bottom:4px solid var(--dourado)}
+header h1{font-size:1.55rem;letter-spacing:.3px}
+header h1 .nota{color:var(--dourado2)}
+header p{opacity:.88;font-size:.92rem;margin-top:4px}
+main{max-width:640px;margin:0 auto;padding:16px 14px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(59,20,84,.06)}
+.card h2{font-size:1.05rem;color:var(--roxo);margin-bottom:12px}
+label{display:block;font-size:.85rem;font-weight:600;color:var(--suave);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--linha);border-radius:10px;font-size:1rem;background:#fff;color:var(--texto)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--dourado2);border-color:var(--dourado)}
+.linha2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:block;width:100%;padding:14px;border:none;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:12px;text-align:center;text-decoration:none}
+.btn-ouro{background:linear-gradient(135deg,var(--dourado),var(--dourado2));color:#3b2a00}
+.btn-roxo{background:var(--roxo2);color:#fff}
+.btn-zap{background:var(--verde);color:#fff}
+.btn-claro{background:#f1e8fb;color:var(--roxo)}
+.btn-perigo{background:#fdecea;color:var(--vermelho)}
+.btn:active{transform:scale(.985)}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acoes .btn{margin-top:8px;padding:11px;font-size:.92rem}
+.item{border:1px solid var(--linha);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.item .nome{font-weight:700}
+.item .detalhe{color:var(--suave);font-size:.88rem;margin-top:2px;white-space:pre-line}
+.tag{display:inline-block;background:#f1e8fb;color:var(--roxo2);border-radius:20px;padding:2px 10px;font-size:.78rem;font-weight:700;margin-left:6px}
+.vazio{text-align:center;color:var(--suave);padding:22px 10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--linha);display:flex;z-index:20}
+nav button{flex:1;background:none;border:none;padding:10px 2px 12px;font-size:.8rem;font-weight:700;color:var(--suave);cursor:pointer}
+nav button span{display:block;font-size:1.3rem;margin-bottom:2px}
+nav button.ativo{color:var(--roxo2)}
+.aba{display:none}.aba.ativa{display:block}
+.funcao-linha{display:grid;grid-template-columns:118px 1fr;gap:8px;align-items:center;margin-top:8px}
+.funcao-linha .rotulo{font-weight:700;font-size:.9rem;color:var(--roxo)}
+pre.previa{background:#f7f1ff;border:1px dashed var(--dourado);border-radius:12px;padding:14px;white-space:pre-wrap;font-family:inherit;font-size:.95rem;line-height:1.5}
+footer{text-align:center;color:var(--suave);font-size:.8rem;padding:10px 16px 4px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--roxo);color:#fff;padding:12px 20px;border-radius:30px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
+#toast.mostrar{opacity:1;transform:translateX(-50%) translateY(0)}
+dialog{border:none;border-radius:16px;padding:20px;max-width:92vw;width:420px}
+dialog::backdrop{background:rgba(43,24,61,.5)}
+dialog h3{color:var(--roxo);margin-bottom:8px}
+dialog p{font-size:.92rem;line-height:1.55;color:#4a3a5c}
+@media print{nav,header .sub,#toast,.nao-imprimir{display:none!important}body{padding:0;background:#fff}.card{box-shadow:none;border:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="nota">🎤</span> Escala do Ministério</h1>
+  <p class="sub">Monte a escala do louvor em segundos e envie no WhatsApp da equipe.</p>
+</header>
+<main>
+  <!-- ABA ESCALAS -->
+  <section class="aba ativa" id="aba-escalas">
+    <div class="card">
+      <h2>📅 Nova escala</h2>
+      <label for="igreja">Nome da igreja / ministério</label>
+      <input id="igreja" placeholder="Ex.: Ministério de Louvor — Igreja Central">
+      <div class="linha2">
+        <div><label for="data">Data</label><input type="date" id="data"></div>
+        <div><label for="evento">Culto / evento</label>
+          <select id="evento">
+            <option>Culto de domingo</option><option>Culto de quarta</option><option>Culto de sábado</option>
+            <option>Ensaio</option><option>Vigília</option><option>Culto de jovens</option>
+            <option>Santa Ceia</option><option>Outro</option>
+          </select></div>
+      </div>
+      <div class="linha2">
+        <div><label for="horaEnsaio">Horário do ensaio</label><input type="time" id="horaEnsaio" value="17:00"></div>
+        <div><label for="horaCulto">Horário do culto</label><input type="time" id="horaCulto" value="18:00"></div>
+      </div>
+      <label>Quem vai em cada função</label>
+      <div id="funcoes"></div>
+      <label for="obs">Observações (opcional)</label>
+      <textarea id="obs" rows="2" placeholder="Ex.: chegar 15 min antes, trazer a pasta de cifras"></textarea>
+      <button class="btn btn-ouro" id="btnSalvarEscala">💾 Salvar escala</button>
+      <button class="btn btn-claro" id="btnLimpar" type="button">Limpar formulário</button>
+    </div>
+    <div class="card">
+      <h2>👁️ Prévia da mensagem</h2>
+      <pre class="previa" id="previa">Preencha a escala acima para ver a mensagem pronta.</pre>
+      <button class="btn btn-zap" id="btnZap">💬 Enviar no WhatsApp</button>
+      <div class="acoes">
+        <button class="btn btn-claro" id="btnCopiar">📋 Copiar texto</button>
+        <button class="btn btn-claro" id="btnImprimir">🖨️ Imprimir / PDF</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🗂️ Escalas salvas</h2>
+      <input id="buscaEscala" placeholder="🔎 Buscar por evento, data ou nome...">
+      <div id="listaEscalas" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- ABA EQUIPE -->
+  <section class="aba" id="aba-equipe">
+    <div class="card">
+      <h2>👥 Cadastrar pessoa da equipe</h2>
+      <input type="hidden" id="pessoaId">
+      <label for="pessoaNome">Nome</label>
+      <input id="pessoaNome" placeholder="Ex.: Maria Silva">
+      <label for="pessoaFuncao">Função principal</label>
+      <select id="pessoaFuncao"></select>
+      <label for="pessoaFone">WhatsApp (opcional, com DDD)</label>
+      <input id="pessoaFone" inputmode="tel" placeholder="Ex.: 11 99999-9999">
+      <button class="btn btn-ouro" id="btnSalvarPessoa">💾 Salvar pessoa</button>
+      <button class="btn btn-claro" id="btnCancelarEdicao" type="button" style="display:none">Cancelar edição</button>
+    </div>
+    <div class="card">
+      <h2>🎶 Minha equipe</h2>
+      <input id="buscaPessoa" placeholder="🔎 Buscar pessoa...">
+      <div id="listaEquipe" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- ABA AJUDA -->
+  <section class="aba" id="aba-ajuda">
+    <div class="card">
+      <h2>❓ Como usar</h2>
+      <p style="line-height:1.7">
+        1️⃣ Na aba <b>Equipe</b>, cadastre os músicos e cantores uma vez só.<br>
+        2️⃣ Na aba <b>Escalas</b>, escolha a data, o culto e quem vai em cada função.<br>
+        3️⃣ Toque em <b>Enviar no WhatsApp</b> e escolha o grupo ou a pessoa.<br>
+        4️⃣ Use <b>Duplicar</b> para repetir a escala da semana passada mudando só a data.
+      </p>
+      <button class="btn btn-roxo" id="btnInstalar" style="display:none">📲 Instalar o app no celular</button>
+      <button class="btn btn-claro" id="btnTermos">📄 Termos de uso e créditos</button>
+    </div>
+    <div class="card">
+      <h2>⚠️ Bom saber</h2>
+      <p style="line-height:1.7">Sua equipe e suas escalas ficam salvas <b>só neste aparelho</b>. Se limpar os dados do navegador ou trocar de celular sem anotar, elas se apagam. O WhatsApp abre com a mensagem pronta — é você quem aperta enviar.</p>
+    </div>
+  </section>
+  <footer>Escala do Ministério • criado por @carlamitertech</footer>
+</main>
+
+<nav>
+  <button data-aba="aba-escalas" class="ativo"><span>📅</span>Escalas</button>
+  <button data-aba="aba-equipe"><span>👥</span>Equipe</button>
+  <button data-aba="aba-ajuda"><span>❓</span>Ajuda</button>
+</nav>
+<div id="toast"></div>
+<dialog id="dlgTermos">
+  <h3>Termos de uso e créditos</h3>
+  <p>Este app foi criado e desenvolvido por <b>@carlamitertech</b>. Ao comprar, você recebe o direito de usar o app no seu ministério. Não é permitido copiar, revender, redistribuir ou modificar o código sem autorização prévia e expressa da criadora. Os dados que você cadastra ficam salvos apenas no seu aparelho.</p>
+  <button class="btn btn-roxo" onclick="document.getElementById('dlgTermos').close()">Entendi</button>
+</dialog>
+
+<script>
+"use strict";
+const FUNCOES=["Vocal","Teclado","Violão","Guitarra","Baixo","Bateria","Som/Mídia","Outra"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let equipe=[],escalas=[];
+try{equipe=JSON.parse(localStorage.getItem("escala_equipe")||"[]")}catch(e){equipe=[]}
+try{escalas=JSON.parse(localStorage.getItem("escala_escalas")||"[]")}catch(e){escalas=[]}
+$("igreja").value=localStorage.getItem("escala_igreja")||"";
+const salvar=()=>{localStorage.setItem("escala_equipe",JSON.stringify(equipe));localStorage.setItem("escala_escalas",JSON.stringify(escalas));localStorage.setItem("escala_igreja",$("igreja").value.trim())};
+let toastTimer;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("mostrar");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("mostrar"),2600)}
+
+// abas
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("ativo"));b.classList.add("ativo");
+  document.querySelectorAll(".aba").forEach(a=>a.classList.remove("ativa"));$(b.dataset.aba).classList.add("ativa");
+  window.scrollTo({top:0,behavior:"smooth"});
+}));
+
+// funções no formulário de escala: select da equipe + nome livre
+function montarFuncoes(valores){
+  $("funcoes").innerHTML=FUNCOES.map(f=>{
+    const opcoes=equipe.filter(p=>p.funcao===f).map(p=>`<option value="${esc(p.nome)}">${esc(p.nome)}</option>`).join("");
+    const outras=equipe.filter(p=>p.funcao!==f).map(p=>`<option value="${esc(p.nome)}">${esc(p.nome)} (${esc(p.funcao)})</option>`).join("");
+    const v=valores&&valores[f]?valores[f]:"";
+    return `<div class="funcao-linha"><div class="rotulo">${esc(f)}</div>
+      <input list="lista-${f.replace(/\W/g,"")}" data-funcao="${esc(f)}" placeholder="Escolher ou digitar nome" value="${esc(v)}">
+      <datalist id="lista-${f.replace(/\W/g,"")}">${opcoes}${outras}</datalist></div>`;
+  }).join("");
+  document.querySelectorAll("#funcoes input").forEach(i=>i.addEventListener("input",atualizarPrevia));
+}
+$("pessoaFuncao").innerHTML=FUNCOES.map(f=>`<option>${f}</option>`).join("");
+
+function lerEscalaForm(){
+  const membros={};
+  document.querySelectorAll("#funcoes input").forEach(i=>{const v=i.value.trim();if(v)membros[i.dataset.funcao]=v});
+  return {igreja:$("igreja").value.trim(),data:$("data").value,evento:$("evento").value,
+    horaEnsaio:$("horaEnsaio").value,horaCulto:$("horaCulto").value,obs:$("obs").value.trim(),membros};
+}
+function formatarData(iso){
+  if(!iso)return "";
+  const [a,m,d]=iso.split("-").map(Number);
+  const dt=new Date(a,m-1,d);
+  const dias=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+  return `${String(d).padStart(2,"0")}/${String(m).padStart(2,"0")}/${a} (${dias[dt.getDay()]})`;
+}
+function montarTexto(e){
+  const linhas=[];
+  linhas.push("🎤 *ESCALA DO MINISTÉRIO*");
+  if(e.igreja)linhas.push(`⛪ ${e.igreja}`);
+  linhas.push("");
+  if(e.data)linhas.push(`📅 *Data:* ${formatarData(e.data)}`);
+  if(e.evento)linhas.push(`🙏 *Evento:* ${e.evento}`);
+  if(e.horaEnsaio)linhas.push(`🎧 *Ensaio:* ${e.horaEnsaio}`);
+  if(e.horaCulto)linhas.push(`⏰ *Culto:* ${e.horaCulto}`);
+  const nomes=FUNCOES.filter(f=>e.membros&&e.membros[f]);
+  if(nomes.length){linhas.push("");linhas.push("🎶 *Equipe escalada:*");
+    nomes.forEach(f=>linhas.push(`• *${f}:* ${e.membros[f]}`));}
+  if(e.obs){linhas.push("");linhas.push(`📌 ${e.obs}`);}
+  linhas.push("");linhas.push("Deus abençoe a todos! 🙌");
+  return linhas.join("\n");
+}
+function atualizarPrevia(){
+  const e=lerEscalaForm();
+  $("previa").textContent=(e.data||Object.keys(e.membros).length)?montarTexto(e):"Preencha a escala acima para ver a mensagem pronta.";
+}
+["igreja","data","evento","horaEnsaio","horaCulto","obs"].forEach(id=>$(id).addEventListener("input",atualizarPrevia));
+
+// equipe CRUD
+function renderEquipe(){
+  const q=$("buscaPessoa").value.trim().toLowerCase();
+  const lista=equipe.filter(p=>!q||p.nome.toLowerCase().includes(q)||p.funcao.toLowerCase().includes(q))
+    .sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+  $("listaEquipe").innerHTML=lista.length?lista.map(p=>`
+    <div class="item"><span class="nome">${esc(p.nome)}</span><span class="tag">${esc(p.funcao)}</span>
+    ${p.fone?`<div class="detalhe">📱 ${esc(p.fone)}</div>`:""}
+    <div class="acoes">
+      <button class="btn btn-claro" data-editar="${p.id}">✏️ Editar</button>
+      <button class="btn btn-perigo" data-excluir-pessoa="${p.id}">🗑️ Excluir</button>
+    </div></div>`).join("")
+    :`<div class="vazio">Nenhuma pessoa cadastrada ainda.<br>Cadastre a equipe para montar escalas rapidinho. 🎶</div>`;
+  document.querySelectorAll("[data-editar]").forEach(b=>b.addEventListener("click",()=>{
+    const p=equipe.find(x=>x.id===b.dataset.editar);if(!p)return;
+    $("pessoaId").value=p.id;$("pessoaNome").value=p.nome;$("pessoaFuncao").value=p.funcao;$("pessoaFone").value=p.fone||"";
+    $("btnSalvarPessoa").textContent="💾 Salvar alterações";$("btnCancelarEdicao").style.display="block";
+    window.scrollTo({top:0,behavior:"smooth"});
+  }));
+  document.querySelectorAll("[data-excluir-pessoa]").forEach(b=>b.addEventListener("click",()=>{
+    const p=equipe.find(x=>x.id===b.dataset.excluirPessoa);
+    if(p&&confirm(`Excluir ${p.nome} da equipe?`)){equipe=equipe.filter(x=>x.id!==p.id);salvar();renderEquipe();montarFuncoes(lerEscalaForm().membros);toast("Pessoa excluída.")}
+  }));
+}
+$("btnSalvarPessoa").addEventListener("click",()=>{
+  const nome=$("pessoaNome").value.trim();
+  if(!nome){toast("Digite o nome da pessoa.");$("pessoaNome").focus();return}
+  const dados={nome,funcao:$("pessoaFuncao").value,fone:$("pessoaFone").value.trim()};
+  const id=$("pessoaId").value;
+  if(id){const p=equipe.find(x=>x.id===id);if(p)Object.assign(p,dados);toast("Pessoa atualizada! ✅")}
+  else{equipe.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),...dados});toast("Pessoa cadastrada! ✅")}
+  $("pessoaId").value="";$("pessoaNome").value="";$("pessoaFone").value="";
+  $("btnSalvarPessoa").textContent="💾 Salvar pessoa";$("btnCancelarEdicao").style.display="none";
+  salvar();renderEquipe();montarFuncoes(lerEscalaForm().membros);
+});
+$("btnCancelarEdicao").addEventListener("click",()=>{
+  $("pessoaId").value="";$("pessoaNome").value="";$("pessoaFone").value="";
+  $("btnSalvarPessoa").textContent="💾 Salvar pessoa";$("btnCancelarEdicao").style.display="none";
+});
+$("buscaPessoa").addEventListener("input",renderEquipe);
+
+// escalas CRUD
+function renderEscalas(){
+  const q=$("buscaEscala").value.trim().toLowerCase();
+  const lista=[...escalas].sort((a,b)=>(a.data||"").localeCompare(b.data||""))
+    .filter(e=>!q||JSON.stringify(e).toLowerCase().includes(q)||formatarData(e.data).toLowerCase().includes(q));
+  $("listaEscalas").innerHTML=lista.length?lista.map(e=>`
+    <div class="item"><span class="nome">${esc(e.evento||"Escala")}</span>
+    <div class="detalhe">📅 ${esc(formatarData(e.data))}${e.horaCulto?` • culto ${esc(e.horaCulto)}`:""}${e.horaEnsaio?` • ensaio ${esc(e.horaEnsaio)}`:""}
+${FUNCOES.filter(f=>e.membros&&e.membros[f]).map(f=>`${f}: ${e.membros[f]}`).join("\n")}</div>
+    <div class="acoes">
+      <button class="btn btn-zap" data-zap="${e.id}">💬 WhatsApp</button>
+      <button class="btn btn-claro" data-duplicar="${e.id}">📄 Duplicar</button>
+      <button class="btn btn-claro" data-carregar="${e.id}">✏️ Abrir</button>
+      <button class="btn btn-perigo" data-excluir-escala="${e.id}">🗑️ Excluir</button>
+    </div></div>`).join("")
+    :`<div class="vazio">Nenhuma escala salva ainda.<br>Monte a primeira acima. 📅</div>`;
+  const acha=id=>escalas.find(x=>x.id===id);
+  document.querySelectorAll("[data-zap]").forEach(b=>b.addEventListener("click",()=>{const e=acha(b.dataset.zap);if(e)abrirWhats(montarTexto(e))}));
+  document.querySelectorAll("[data-duplicar]").forEach(b=>b.addEventListener("click",()=>{
+    const e=acha(b.dataset.duplicar);if(!e)return;
+    const copia=JSON.parse(JSON.stringify(e));copia.id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+    escalas.push(copia);salvar();renderEscalas();toast("Escala duplicada! Mude a data em Abrir. 📄");
+  }));
+  document.querySelectorAll("[data-carregar]").forEach(b=>b.addEventListener("click",()=>{
+    const e=acha(b.dataset.carregar);if(!e)return;
+    $("igreja").value=e.igreja||"";$("data").value=e.data||"";$("evento").value=e.evento||"Culto de domingo";
+    $("horaEnsaio").value=e.horaEnsaio||"";$("horaCulto").value=e.horaCulto||"";$("obs").value=e.obs||"";
+    montarFuncoes(e.membros||{});atualizarPrevia();window.scrollTo({top:0,behavior:"smooth"});
+    toast("Escala carregada no formulário. ✏️");
+  }));
+  document.querySelectorAll("[data-excluir-escala]").forEach(b=>b.addEventListener("click",()=>{
+    const e=acha(b.dataset.excluirEscala);
+    if(e&&confirm(`Excluir a escala de ${formatarData(e.data)} (${e.evento})?`)){
+      escalas=escalas.filter(x=>x.id!==e.id);salvar();renderEscalas();toast("Escala excluída.")}
+  }));
+}
+$("buscaEscala").addEventListener("input",renderEscalas);
+$("btnSalvarEscala").addEventListener("click",()=>{
+  const e=lerEscalaForm();
+  if(!e.data){toast("Escolha a data da escala.");$("data").focus();return}
+  if(!Object.keys(e.membros).length){toast("Escolha pelo menos uma pessoa na escala.");return}
+  e.id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  escalas.push(e);salvar();renderEscalas();toast("Escala salva! ✅ Envie no WhatsApp abaixo.");
+});
+$("btnLimpar").addEventListener("click",()=>{
+  $("data").value="";$("obs").value="";montarFuncoes({});atualizarPrevia();toast("Formulário limpo.");
+});
+
+// compartilhar
+function abrirWhats(texto){window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank")}
+$("btnZap").addEventListener("click",()=>{
+  const e=lerEscalaForm();
+  if(!e.data&&!Object.keys(e.membros).length){toast("Preencha a escala primeiro.");return}
+  abrirWhats(montarTexto(e));
+});
+$("btnCopiar").addEventListener("click",async()=>{
+  const texto=$("previa").textContent;
+  try{await navigator.clipboard.writeText(texto);toast("Texto copiado! 📋")}
+  catch(err){const ta=document.createElement("textarea");ta.value=texto;document.body.appendChild(ta);ta.select();
+    document.execCommand("copy");ta.remove();toast("Texto copiado! 📋")}
+});
+$("btnImprimir").addEventListener("click",()=>window.print());
+$("btnTermos").addEventListener("click",()=>$("dlgTermos").showModal());
+
+// instalar PWA
+let promptInstalar=null;
+window.addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();promptInstalar=ev;$("btnInstalar").style.display="block"});
+$("btnInstalar").addEventListener("click",async()=>{
+  if(!promptInstalar)return;promptInstalar.prompt();await promptInstalar.userChoice;
+  promptInstalar=null;$("btnInstalar").style.display="none";
+});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+
+montarFuncoes({});renderEquipe();renderEscalas();atualizarPrevia();
+</script>
+</body>
+</html>
